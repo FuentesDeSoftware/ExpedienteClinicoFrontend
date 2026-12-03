@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expediente clínico del paciente. Los datos del paciente llegan como parámetros y las consultas como fuente de datos. -->
+<jasperReport name="expediente" language="java" pageWidth="612" pageHeight="792" columnWidth="532"
+              leftMargin="40" rightMargin="40" topMargin="36" bottomMargin="30"
+              whenNoDataType="AllSectionsNoDetail">
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="8.5"/>
+	<style name="Etiqueta" style="Base" bold="true" forecolor="#374151"/>
+	<style name="Seccion" style="Base" mode="Opaque" backcolor="#0E7490" forecolor="#FFFFFF" bold="true" vTextAlign="Middle">
+		<box leftPadding="5"/>
+	</style>
+
+	<parameter name="CLINICA_NOMBRE" class="java.lang.String"/>
+	<parameter name="CLINICA_DETALLE" class="java.lang.String"/>
+	<parameter name="FECHA_IMPRESION" class="java.lang.String"/>
+	<parameter name="PACIENTE_NOMBRE" class="java.lang.String"/>
+	<parameter name="PACIENTE_EDAD" class="java.lang.String"/>
+	<parameter name="PACIENTE_SEXO" class="java.lang.String"/>
+	<parameter name="PACIENTE_CURP" class="java.lang.String"/>
+	<parameter name="PACIENTE_NACIMIENTO" class="java.lang.String"/>
+	<parameter name="PACIENTE_TIPO_SANGRE" class="java.lang.String"/>
+	<parameter name="PACIENTE_TELEFONO" class="java.lang.String"/>
+	<parameter name="PACIENTE_EMERGENCIA" class="java.lang.String"/>
+	<parameter name="ALERGIAS" class="java.lang.String"/>
+	<parameter name="ANT_HEREDOFAMILIARES" class="java.lang.String"/>
+	<parameter name="ANT_PATOLOGICOS" class="java.lang.String"/>
+	<parameter name="ANT_NO_PATOLOGICOS" class="java.lang.String"/>
+	<parameter name="ANT_GINECO_OBSTETRICOS" class="java.lang.String"/>
+	<parameter name="MEDICAMENTOS_ACTUALES" class="java.lang.String"/>
+	<parameter name="NOTAS" class="java.lang.String"/>
+	<parameter name="TOTAL_CONSULTAS" class="java.lang.Integer"/>
+
+	<field name="fecha" class="java.lang.String"/>
+	<field name="medico" class="java.lang.String"/>
+	<field name="motivo" class="java.lang.String"/>
+	<field name="signosVitales" class="java.lang.String"/>
+	<field name="diagnostico" class="java.lang.String"/>
+	<field name="tratamiento" class="java.lang.String"/>
+
+	<title height="294">
+		<!-- Encabezado -->
+		<element kind="textField" x="0" y="0" width="360" height="22" fontSize="16.0" bold="true" forecolor="#0E7490">
+			<expression><![CDATA[$P{CLINICA_NOMBRE}]]></expression>
+		</element>
+		<element kind="staticText" x="360" y="0" width="172" height="22" fontSize="12.0" bold="true" forecolor="#0E7490" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[EXPEDIENTE CLÍNICO]]></text>
+		</element>
+		<element kind="textField" x="0" y="22" width="360" height="12" fontSize="7.5" forecolor="#6B7280">
+			<expression><![CDATA[$P{CLINICA_DETALLE}]]></expression>
+		</element>
+		<element kind="textField" x="360" y="22" width="172" height="12" fontSize="7.5" forecolor="#6B7280" hTextAlign="Right">
+			<expression><![CDATA["Impreso el " + $P{FECHA_IMPRESION}]]></expression>
+		</element>
+		<element kind="line" x="0" y="38" width="532" height="1" forecolor="#0E7490">
+			<pen lineWidth="1.5"/>
+		</element>
+
+		<!-- Datos del paciente -->
+		<element kind="staticText" x="0" y="46" width="532" height="16" style="Seccion">
+			<text><![CDATA[DATOS DEL PACIENTE]]></text>
+		</element>
+		<element kind="staticText" x="0" y="66" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[Nombre]]></text>
+		</element>
+		<element kind="textField" x="75" y="66" width="250" height="14" bold="true">
+			<expression><![CDATA[$P{PACIENTE_NOMBRE}]]></expression>
+		</element>
+		<element kind="staticText" x="332" y="66" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[Edad]]></text>
+		</element>
+		<element kind="textField" x="407" y="66" width="125" height="14">
+			<expression><![CDATA[$P{PACIENTE_EDAD}]]></expression>
+		</element>
+		<element kind="staticText" x="0" y="80" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[CURP]]></text>
+		</element>
+		<element kind="textField" x="75" y="80" width="250" height="14">
+			<expression><![CDATA[$P{PACIENTE_CURP}]]></expression>
+		</element>
+		<element kind="staticText" x="332" y="80" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[Sexo]]></text>
+		</element>
+		<element kind="textField" x="407" y="80" width="125" height="14">
+			<expression><![CDATA[$P{PACIENTE_SEXO}]]></expression>
+		</element>
+		<element kind="staticText" x="0" y="94" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[Nacimiento]]></text>
+		</element>
+		<element kind="textField" x="75" y="94" width="250" height="14">
+			<expression><![CDATA[$P{PACIENTE_NACIMIENTO}]]></expression>
+		</element>
+		<element kind="staticText" x="332" y="94" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[Tipo de sangre]]></text>
+		</element>
+		<element kind="textField" x="407" y="94" width="125" height="14">
+			<expression><![CDATA[$P{PACIENTE_TIPO_SANGRE}]]></expression>
+		</element>
+		<element kind="staticText" x="0" y="108" width="75" height="14" style="Etiqueta">
+			<text><![CDATA[Teléfono]]></text>
+		</element>
+		<element kind="textField" x="75" y="108" width="457" height="14">
+			<expression><![CDATA[$P{PACIENTE_TELEFONO}]]></expression>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="122" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="75" height="14" style="Etiqueta">
+				<text><![CDATA[Emergencia]]></text>
+			</element>
+			<element kind="textField" x="75" y="0" width="457" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{PACIENTE_EMERGENCIA}]]></expression>
+			</element>
+		</element>
+		<element kind="textField" positionType="Float" x="0" y="140" width="532" height="18" mode="Opaque" backcolor="#FEF2F2" forecolor="#B91C1C" bold="true" textAdjust="StretchHeight" vTextAlign="Middle">
+			<expression><![CDATA["Alergias: " + $P{ALERGIAS}]]></expression>
+			<box topPadding="3" leftPadding="5" bottomPadding="3" rightPadding="5">
+				<pen lineWidth="0.75" lineColor="#FCA5A5"/>
+			</box>
+		</element>
+
+		<!-- Historia clínica -->
+		<element kind="staticText" positionType="Float" x="0" y="164" width="532" height="16" style="Seccion">
+			<text><![CDATA[HISTORIA CLÍNICA]]></text>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="184" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="150" height="14" style="Etiqueta">
+				<text><![CDATA[Heredofamiliares]]></text>
+			</element>
+			<element kind="textField" x="150" y="0" width="382" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{ANT_HEREDOFAMILIARES}]]></expression>
+			</element>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="198" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="150" height="14" style="Etiqueta">
+				<text><![CDATA[Personales patológicos]]></text>
+			</element>
+			<element kind="textField" x="150" y="0" width="382" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{ANT_PATOLOGICOS}]]></expression>
+			</element>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="212" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="150" height="14" style="Etiqueta">
+				<text><![CDATA[Personales no patológicos]]></text>
+			</element>
+			<element kind="textField" x="150" y="0" width="382" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{ANT_NO_PATOLOGICOS}]]></expression>
+			</element>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="226" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="150" height="14" style="Etiqueta">
+				<text><![CDATA[Gineco-obstétricos]]></text>
+			</element>
+			<element kind="textField" x="150" y="0" width="382" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{ANT_GINECO_OBSTETRICOS}]]></expression>
+			</element>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="240" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="150" height="14" style="Etiqueta">
+				<text><![CDATA[Medicamentos actuales]]></text>
+			</element>
+			<element kind="textField" x="150" y="0" width="382" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{MEDICAMENTOS_ACTUALES}]]></expression>
+			</element>
+		</element>
+		<element kind="frame" positionType="Float" x="0" y="254" width="532" height="14">
+			<element kind="staticText" x="0" y="0" width="150" height="14" style="Etiqueta">
+				<text><![CDATA[Notas]]></text>
+			</element>
+			<element kind="textField" x="150" y="0" width="382" height="14" textAdjust="StretchHeight">
+				<expression><![CDATA[$P{NOTAS}]]></expression>
+			</element>
+		</element>
+
+		<element kind="textField" positionType="Float" x="0" y="274" width="532" height="16" style="Seccion">
+			<expression><![CDATA["CONSULTAS (" + $P{TOTAL_CONSULTAS} + ")"]]></expression>
+		</element>
+	</title>
+
+	<pageHeader height="22">
+		<printWhenExpression><![CDATA[$V{PAGE_NUMBER} > 1]]></printWhenExpression>
+		<element kind="textField" x="0" y="0" width="532" height="14" fontSize="7.5" forecolor="#6B7280">
+			<expression><![CDATA[$P{CLINICA_NOMBRE} + "  ·  Expediente de " + $P{PACIENTE_NOMBRE}]]></expression>
+		</element>
+		<element kind="line" x="0" y="16" width="532" height="1" forecolor="#D1D5DB"/>
+	</pageHeader>
+
+	<detail>
+		<band height="80" splitType="Prevent">
+			<element kind="textField" x="0" y="4" width="532" height="16" mode="Opaque" backcolor="#ECFEFF" forecolor="#0E7490" bold="true" vTextAlign="Middle">
+				<expression><![CDATA[$F{fecha} + "  ·  " + $F{medico}]]></expression>
+				<box leftPadding="5"/>
+			</element>
+			<element kind="frame" positionType="Float" x="0" y="23" width="532" height="13">
+				<element kind="staticText" x="0" y="0" width="95" height="13" style="Etiqueta">
+					<text><![CDATA[Motivo]]></text>
+				</element>
+				<element kind="textField" x="95" y="0" width="437" height="13" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{motivo}]]></expression>
+				</element>
+			</element>
+			<element kind="frame" positionType="Float" x="0" y="36" width="532" height="13">
+				<element kind="staticText" x="0" y="0" width="95" height="13" style="Etiqueta">
+					<text><![CDATA[Signos vitales]]></text>
+				</element>
+				<element kind="textField" x="95" y="0" width="437" height="13" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{signosVitales}]]></expression>
+				</element>
+			</element>
+			<element kind="frame" positionType="Float" x="0" y="49" width="532" height="13">
+				<element kind="staticText" x="0" y="0" width="95" height="13" style="Etiqueta">
+					<text><![CDATA[Diagnóstico]]></text>
+				</element>
+				<element kind="textField" x="95" y="0" width="437" height="13" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{diagnostico}]]></expression>
+				</element>
+			</element>
+			<element kind="frame" positionType="Float" x="0" y="62" width="532" height="13">
+				<element kind="staticText" x="0" y="0" width="95" height="13" style="Etiqueta">
+					<text><![CDATA[Tratamiento]]></text>
+				</element>
+				<element kind="textField" x="95" y="0" width="437" height="13" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{tratamiento}]]></expression>
+				</element>
+			</element>
+		</band>
+	</detail>
+
+	<pageFooter height="20">
+		<element kind="line" x="0" y="2" width="532" height="1" forecolor="#D1D5DB"/>
+		<element kind="textField" x="0" y="6" width="330" height="12" fontSize="7.0" forecolor="#6B7280">
+			<expression><![CDATA[$P{PACIENTE_NOMBRE} + "  ·  Impreso el " + $P{FECHA_IMPRESION}]]></expression>
+		</element>
+		<element kind="textField" x="330" y="6" width="172" height="12" fontSize="7.0" forecolor="#6B7280" hTextAlign="Right">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></expression>
+		</element>
+		<element kind="textField" x="502" y="6" width="30" height="12" fontSize="7.0" forecolor="#6B7280" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+
+	<summary height="24">
+		<element kind="staticText" x="0" y="6" width="532" height="14" italic="true" forecolor="#6B7280">
+			<printWhenExpression><![CDATA[$V{REPORT_COUNT} == 0]]></printWhenExpression>
+			<text><![CDATA[Sin consultas registradas.]]></text>
+		</element>
+	</summary>
+</jasperReport>

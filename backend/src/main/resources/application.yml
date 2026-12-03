@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: expedientes-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/expedientes}
+    username: ${DB_USER:expedientes}
+    password: ${DB_PASSWORD:expedientes}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Mexico_City
+  flyway:
+    enabled: true
+  web:
+    # Mensajes de validación en español
+    locale: es
+    locale-resolver: fixed
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # En producción usar una variable de entorno con una clave aleatoria de al menos 32 caracteres
+    secret: ${JWT_SECRET:cambia-esta-clave-secreta-de-desarrollo-123456}
+    expiration-hours: 8
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+  clinica:
+    nombre: ${CLINICA_NOMBRE:Clínica Médica Demo}
+    direccion: ${CLINICA_DIRECCION:Av. Siempre Viva 742, Ciudad de México}
+    telefono: ${CLINICA_TELEFONO:55 1234 5678}
+  # En producción: USUARIOS_DEMO=false y solo se crea "admin" con ADMIN_PASSWORD
+  usuarios-demo: ${USUARIOS_DEMO:true}
+  admin-password: ${ADMIN_PASSWORD:}
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
